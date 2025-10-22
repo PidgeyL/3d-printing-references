@@ -1,0 +1,345 @@
+\documentclass{article}
+\usepackage[a4paper,hmargin=5mm,vmargin=10mm, landscape]{geometry}
+\usepackage{lib/dense_table}
+\usepackage{gensymb}
+\usepackage{fontawesome}
+\pagenumbering{gobble}
+
+% -----
+% Extra colors
+\definecolor{tabpurple}{RGB}{180,36,200}%
+% Icons for chemicals
+\newcommand*{\acetone}{\textcolor{blue}{\ding{117}}}%
+\newcommand*{\ethyl}{\textcolor{orange}{\ding{108}}}%
+\newcommand*{\mek}{\textcolor{tabpurple}{\ding{110}}}%
+\newcommand*{\limonene}{\textcolor{tabgreen}{\ding{58}}}%
+\newcommand*{\water}{\textcolor{blue}{\ding{115}}}%
+% Icons for buildplates
+\newcommand*{\smoothpei}{\textcolor{orange}{\ding{117}}}%
+\newcommand*{\textpei}{\textcolor{orange}{\ding{118}}}%
+\newcommand*{\glass}{\textcolor{gray}{\ding{108}}}%
+\newcommand*{\biqu}{\textcolor{blue}{\ding{110}}}%
+\newcommand*{\hot}{\textcolor{red}{\ding{88}}}%
+\newcommand*{\glue}{\textcolor{tabgreen}{\ding{116}}}%
+
+
+\begin{document}
+\begin{minipage}{\textwidth}
+  \begingroup
+    \noindent
+    \begin{tabular}{
+      >{\bfseries}l|
+      *{4}{c|}
+      *{4}{l|}
+      *{11}{c|}
+      *{1}{l|}
+    }
+      &
+      \head{Nozzle Temp (\degree C)} &
+      \head{Bed Temp (\degree C)} &
+      \head{Heated Bed Required} &
+      \head{Recommended Buildplate} &
+      \head{Printability} &
+      \head{Strength (MPa)} &
+      \head{Stiffness} &
+      \head{Durability} &
+      \head{Flexible} &
+      \head{Elastic} &
+      \head{Impact Resistant} &
+      \head{Fatigue Resistant} &
+      \head{Maximum Operating Temp (\degree C)} &
+      \head{Coefficient of Thermal Expansion} &
+      \head{UV Resistant} &
+      \head{Water Resistant} &
+      \head{Chemically Resistant} &
+      \head{Soluble \footnote{For print smoothing or disolving (in case of support material)}} &
+      \head{Food Safe \footnote{Food safe only if pure, without additives or colorants; always verify with manufacturer.}} &
+      \headNoLine{}
+
+      
+      \\
+      ABS   & 210-250
+            &  50-100
+            & \redv
+            & \smoothpei
+              \textpei
+              \hot
+            & \progbar{0.8}
+            & \progbar{0.4}40
+            & \progbar{0.5}
+            & \progbar{0.8}
+            & \redx
+            & \redx
+            & \greenv
+            & \redx
+            & 98
+            & 90
+            & \redx
+            & \redx
+            & \redx
+            & \acetone
+            & \redx
+            & Functional Parts
+      \\\hline
+      ASA   & 240-260
+            & 100-120
+            & \redv
+            & \smoothpei
+              \textpei
+              \hot
+              \glue
+            & \progbar{0.7}
+            & \progbar{0.55}55
+            & \progbar{0.5}
+            & \progbar{1}
+            & \redx
+            & \redx
+            & \greenv
+            & \redx
+            & 95
+            & 98
+            & \redx
+            & \redx
+            & \redx
+            & \ethyl
+            & \redx
+            & Outdoor Use
+      \\\hline
+      HIPS  & 230-245
+            & 100-115
+            & \redv
+            & \smoothpei
+              \textpei
+            & \progbar{0.6}
+            & \progbar{0.32}32
+            & \progbar{1}
+            & \progbar{0.9}
+            & \redx
+            & \redx
+            & \greenv
+            & \redx
+            & 100
+            & 80
+            & \redx
+            & \redx
+            & \redx
+            & \limonene
+            & \redx
+            & Support Structures
+      \\\hline
+      Nylon & 220-270
+            & 70-90
+            & \redv
+            & \smoothpei
+              \textpei
+              \hot
+            & \progbar{0.8}
+            & \progbar{0.6}40-85
+            & \progbar{0.5}
+            & \progbar{1}
+            & \greenv
+            & \redx
+            & \greenv
+            & \greenv
+            & 80-95
+            & 95
+            & \redx
+            & \redx
+            & \redx
+            & -
+            & \greenv
+            & All Purpose
+      \\\hline
+      PC    & 260-310
+            & 80-120
+            & \redv
+            & \smoothpei
+              \textpei
+              \hot
+              \glue
+            & \progbar{0.6}
+            & \progbar{0.72}72
+            & \progbar{0.6}
+            & \progbar{1}
+            & \redx
+            & \redx
+            & \greenv
+            & \greenv
+            & 121
+            & 69
+            & \redx
+            & \redx
+            & \redx
+            & \mek
+            & \redx
+            & Functional Parts
+      \\\hline
+      PETG  & 230-250
+            & 75-90
+            & \redv
+            & \textpei \footnote{Requires Glue stick}
+              \biqu
+            & \progbar{0.9}
+            & \progbar{0.53}53
+            & \progbar{0.5}
+            & \progbar{0.8}
+            & \redx
+            & \redx
+            & \redx
+            & \greenv
+            & 73
+            & 60
+            & \redx
+            & \greenv
+            & \greenv
+            & -
+            & \greenv
+            & All Purpose
+  \\\hline
+      PLA   & 190-220
+    	    & 45-60
+    	    & \greenx
+    	    & \smoothpei
+    	      \textpei
+    	      \glass
+    	      \biqu
+            & \progbar{0.9}
+            & \progbar{0.65}65
+            & \progbar{0.75}
+            & \progbar{0.4}
+            & \redx
+            & \redx
+            & \redx
+            & \redx
+            & 52
+            & 68
+            & \redx
+            & \redx
+            & \redx
+            & \ethyl
+            & \greenv
+            & Consumer Products
+      \\\hline
+      PP    & 220-250
+            & 85-100
+            & \redv
+            & \smoothpei
+              \textpei
+            & \progbar{0.4}
+            & \progbar{0.32}32
+            & \progbar{0.4}
+            & \progbar{0.9}
+            & \greenv
+            & \redx
+            & \redx
+            & \greenv
+            & 100
+            & 150
+            & \redx
+            & \greenv
+            & \redx
+            & -
+            & \greenv
+            & Flexible Parts
+      \\\hline
+      PVA   & 185-200
+            & 45-60
+            & \redv
+            & \smoothpei
+              \textpei
+            & \progbar{0.5}
+            & \progbar{0.78}78
+            & \progbar{0.3}
+            & \progbar{0.7}
+            & \greenv
+            & \redx
+            & \redx
+            & \greenv
+            & 75
+            & 85
+            & \redx
+            & \greenx
+            & \redx
+            & \water
+            & \greenv
+            & Support Material
+      \\\hline
+
+      TPE   & 225-245
+            & 45-60
+            & \greenv
+            & \smoothpei
+              \textpei
+              \glue
+            & \progbar{0.6}
+            & \progbar{0.33}26-43
+            & \progbar{0.1}
+            & \progbar{0.9}
+            & \greenv
+            & \greenv
+            & \redx
+            & \greenv
+            & 60-74
+            & 157
+            & \redx
+            & \redx
+            & \redx
+            & -
+            & \redx
+            & Flexible Parts
+      \\\hline
+      TPU   & 225-245
+            & 45-60
+            & \greenv
+            & \smoothpei
+              \textpei
+              \glue
+            & \progbar{0.6}
+            & \progbar{0.33}26-43
+            & \progbar{0.1}
+            & \progbar{0.9}
+            & \greenv
+            & \greenv
+            & \redx
+            & \greenv
+            & 60-74
+            & 157
+            & \redx
+            & \redx
+            & \redx
+            & -
+            & \redx
+            & Flexible Parts
+
+      \\
+      &
+      \multicolumn{5}{c|}{\bfseries Printing} &
+      \multicolumn{7}{c|}{\bfseries Mechanical Properties} &
+      \multicolumn{2}{c|}{\bfseries Thermal} &
+      \multicolumn{2}{c|}{\bfseries Env} &
+      \multicolumn{2}{c|}{\bfseries Chem} &
+      \multicolumn{1}{c|}{\bfseries} &
+      \multicolumn{1}{c|}{\bfseries Usage}
+
+    \end{tabular}%
+    \kern19.5mm % manually with the help of the next \vrule
+    % \vrule height 50mm
+    \vspace{10pt}
+  \endgroup
+\end{minipage}
+\\
+\begin{minipage}{\textwidth}
+\vspace{10pt}\hspace{10pt}
+\begin{tabular}{| >{\bfseries} l c | >{\bfseries} l c |}
+    \multicolumn{2}{>{\bfseries}c|}{Build Plates} &
+    \multicolumn{2}{>{\bfseries}c|}{Solvents} \\
+    Smooth PEI   & \smoothpei & Acetone             & \acetone \\
+    Textured PEI & \textpei   & Ethyl Acetate       & \ethyl \\
+    Glass        & \glass     & Methyl Ethyl Ketone & \mek \\
+    BIQU Plate   & \biqu      & Limonene            & \limonene \\
+    Hot          & \hot       & Water               & \\
+    Glue Recommended & \glue
+\end{tabular}
+
+\end{minipage}
+\end{document}

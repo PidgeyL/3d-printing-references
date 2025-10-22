@@ -1,0 +1,72 @@
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{colortbl}
+\usepackage{array}
+\usepackage{pifont}
+\usepackage{xifthen} % for conditional logic
+\usepackage{progressbar}
+
+\newsavebox{\iconwidth}
+\newsavebox{\headtext}
+\newdimen\headwidth
+\headwidth=3cm
+\newcommand{\headrot}{50}
+
+\renewcommand*{\arraystretch}{1.5}%
+\definecolor{tabred}{RGB}{230,36,0}%
+\definecolor{tabgreen}{RGB}{0,116,21}%
+\definecolor{taborange}{RGB}{255,124,0}%
+\newcommand*{\redx}{\textcolor{tabred}{\ding{55}}}%
+\newcommand*{\redv}{\textcolor{tabred}{\ding{51}}}%
+\newcommand*{\greenx}{\textcolor{tabgreen}{\ding{55}}}%
+\newcommand*{\greenv}{\textcolor{tabgreen}{\ding{51}}}%
+\newcommand*{\headformat}[1]{{\small#1}}%
+\newcommand*{\vcorr}{%
+  \vadjust{\vspace{-\dp\csname @arstrutbox\endcsname}}%
+  \global\let\vcorr\relax
+}
+\newcommand*{\HeadAux}[1]{
+  \multicolumn{1}{@{}r@{}}{
+    \vcorr
+    \sbox\headtext{\headformat{\strut #1}}
+    \sbox\headtext{
+        \raisebox{.5\dimexpr\dp\headtext-\ht\headtext\relax}[0pt][0pt]{
+            \unhcopy\headtext
+        }
+    }
+    \sbox\iconwidth{\kern\tabcolsep\redx\kern\tabcolsep}
+    \rlap{
+      \raisebox{.25\wd\iconwidth}{\rotatebox{\headrot}{\unhcopy\headtext}}
+    }
+    \ifx\HeadLine Y
+      \dimen0=\dimexpr\headwidth+.5\wd\iconwidth\relax
+      \rlap{
+          \rotatebox{\headrot}{
+              \hbox{\vrule width\dimen0 height .5pt}
+          }
+      }
+      \hspace{2pt}
+    \fi
+  }
+}
+\newcommand*{\head}[1]{\HeadAux{\global\let\HeadLine=Y#1}}%
+\newcommand*{\headNoLine}[1]{\HeadAux{\global\let\HeadLine=N#1}}%
+
+\newcommand{\progbaraux}[2]{
+\makebox[22pt][c]{
+  \progressbar[linecolor=#1, filledcolor=#1, ticksheight=0,
+               width=30px, roundnessr=0.4]{#2}
+}
+}
+
+\newcommand{\progbar}[1]{%
+  \ifthenelse{\lengthtest{#1pt < 0.4pt}}{%
+    \progbaraux{red}{#1}
+  }{%
+    \ifthenelse{\lengthtest{#1pt < 0.7pt}}{%
+      \progbaraux{orange}{#1}
+    }{%
+      \progbaraux{tabgreen}{#1}
+    }%
+  }%
+}
